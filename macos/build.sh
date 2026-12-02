@@ -30,12 +30,12 @@ PLIST
 codesign --force --deep --sign - "$app"
 "$app/Contents/MacOS/$project" --screenshot "$output/screenshots/macos-main.png"
 
-cp ../README.md ../README.en.md ../RELEASE_NOTES.md "$output/"
+cp ../README.md ../README.en.md ../RELEASE_NOTES.md ../LICENSE "$output/"
 if [[ -d ../docs ]]; then ditto ../docs "$output/docs"; fi
 mkdir -p "$output/docs/images"
 cp "$output/screenshots/"*.png "$output/docs/images/"
 zip_name="$project-v$version-macos-$architecture.zip"
-(cd "$output" && /usr/bin/zip -qry "$zip_name" "$project.app" README.md README.en.md RELEASE_NOTES.md docs)
+(cd "$output" && /usr/bin/zip -qry "$zip_name" "$project.app" README.md README.en.md RELEASE_NOTES.md LICENSE docs)
 (cd "$output" && shasum -a 256 "$zip_name" > "SHA256SUMS-macos-$architecture.txt")
 file "$app/Contents/MacOS/$project"
 echo "Created $output/$zip_name"
