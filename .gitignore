@@ -1,6 +1,8 @@
 lib/
 backups/
 dist/
+macos/.build/
+macos/.swiftpm/
 *.exe
 sample_results*.csv
 tests/*-results.csv
