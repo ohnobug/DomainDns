@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <SessionStorage Value="InProjectDir"/>
+      <Title Value="批量域名 DNS 查询"/>
+      <ResourceType Value="res"/>
+      <UseXPManifest Value="True"/>
+    </General>
+    <BuildModes><Item Name="Release" Default="True"/></BuildModes>
+    <RequiredPackages><Item><PackageName Value="LCL"/></Item></RequiredPackages>
+    <Units>
+      <Unit><Filename Value="DomainDns.lpr"/><IsPartOfProject Value="True"/></Unit>
+      <Unit><Filename Value="main_form.pas"/><IsPartOfProject Value="True"/></Unit>
+      <Unit><Filename Value="dns_core.pas"/><IsPartOfProject Value="True"/></Unit>
+      <Unit><Filename Value="ip_geo.pas"/><IsPartOfProject Value="True"/></Unit>
+    </Units>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target><Filename Value="DomainDns.exe"/></Target>
+    <SearchPaths><IncludeFiles Value="$(ProjOutDir)"/><UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/></SearchPaths>
+    <CodeGeneration><SmartLinkUnit Value="True"/><Optimizations><OptimizationLevel Value="2"/></Optimizations></CodeGeneration>
+    <Linking><Debugging><GenerateDebugInfo Value="False"/></Debugging><LinkSmart Value="True"/><Options><Win32><GraphicApplication Value="True"/></Win32></Options></Linking>
+  </CompilerOptions>
+</CONFIG>

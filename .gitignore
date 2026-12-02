@@ -1,0 +1,15 @@
+lib/
+backups/
+dist/
+*.exe
+sample_results*.csv
+tests/*-results.csv
+tests/lib/
+tests/*.exe
+*.lps
+*.bak
+*.res
+*.o
+*.ppu
+*.or
+*.compiled
