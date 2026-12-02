@@ -117,7 +117,7 @@ struct MainView: View {
                 TextField("DNS IPv4（留空为系统默认）", text: $model.server).frame(width: 240)
                 Toggle("查询 IP 地理位置", isOn: $model.lookupLocations)
                 Spacer()
-                Button("开始解析") { model.start() }.keyboardShortcut(.return, modifiers: .command).disabled(model.busy).buttonStyle(.borderedProminent)
+                Button("开始解析") { model.start() }.keyboardShortcut(.return, modifiers: .command).disabled(model.busy).buttonStyle(.bordered).foregroundStyle(Color.primary)
                 Button("停止") { model.stop() }.disabled(!model.busy)
             }
             HStack { Text("解析结果").font(.headline); Button("复制全部结果") { model.copy() }.disabled(model.rows.isEmpty); Button("导出 CSV") { model.export() }.disabled(model.rows.isEmpty); Spacer() }
@@ -140,7 +140,10 @@ struct MainView: View {
     let view = NSHostingView(rootView: MainView(model: DNSModel()))
     view.frame = NSRect(x: 0, y: 0, width: 1280, height: 760)
     let window = NSWindow(contentRect: view.frame, styleMask: [.titled], backing: .buffered, defer: false)
-    window.contentView = view; window.orderFrontRegardless()
+    window.contentView = view
+    view.wantsLayer = true; view.layer?.backgroundColor = NSColor.windowBackgroundColor.cgColor
+    window.makeKeyAndOrderFront(nil); NSApp.activate(ignoringOtherApps: true)
+    RunLoop.current.run(until: Date().addingTimeInterval(0.2))
     view.layoutSubtreeIfNeeded(); view.displayIfNeeded()
     guard let bitmap = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { throw NSError(domain: "Screenshot", code: 1) }
     view.cacheDisplay(in: view.bounds, to: bitmap)
