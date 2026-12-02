@@ -2,11 +2,17 @@
 
 **English** | [简体中文](README.md)
 
-A portable Windows x64 utility that extracts and deduplicates domains from pasted URLs, runs batch DNS queries, and looks up returned IP locations. Built with Lazarus / Free Pascal. The application UI is currently Chinese.
+A portable Windows/macOS utility that extracts and deduplicates domains from pasted URLs, runs batch DNS queries, and looks up returned IP locations. Windows uses Lazarus / Free Pascal; Mac uses native SwiftUI. The UI is currently Chinese.
+
+Start with the **[illustrated user guide](docs/GUIDE.en.md)** for downloads, screenshots, first queries, result interpretation and troubleshooting.
 
 ## Download
 
-Get `DomainDns.exe` from [Releases](https://github.com/ohnobug/DomainDns/releases/latest), or extract `DomainDns-v1.0.0-windows-x64.zip`. Run the EXE directly; no Lazarus installation or additional DLLs are required. Release assets include `SHA256SUMS.txt` for the EXE and ZIP.
+Get the Windows EXE or `DomainDns-v1.1.0-windows-x64.zip` from [Releases](https://github.com/ohnobug/DomainDns/releases/latest). On Mac, choose `macos-arm64.zip` for Apple Silicon or `macos-x64.zip` for Intel, extract it and copy the `.app` to Applications. Mac requires macOS 13 or newer. No development tools are required. Release assets include SHA-256 checksums.
+
+![Windows](docs/images/windows-start.png)
+
+![macOS](docs/images/macos-main.png)
 
 The input starts empty. No example domains, demonstration controls or query history are bundled.
 
@@ -42,10 +48,12 @@ Development environment: Windows, Lazarus 4.8, Free Pascal 3.2.2, x86_64-win64.
 # Optional network checks
 .\tests\core_tests.exe --live
 .\tests\core_tests.exe --geo-live
-.\package-release.ps1 -Version '1.0.0' -LazarusDir 'D:\lazarus'
+.\package-release.ps1 -Version '1.1.0' -LazarusDir 'D:\lazarus'
 ```
 
 Open `DomainDns.lpi` for IDE development. Controls are created in Pascal without `.lfm` files. Core modules are `main_form.pas` (UI), `dns_core.pas` (extraction and DNS), `ip_geo.pas` (HTTPS geolocation and cache), and `tests/core_tests.pas` (regression and optional network checks). Generated files, local query records, backups and release packages are excluded from source control.
+
+Mac source is in `macos/`. Run `bash macos/build.sh 1.1.0` on a Mac to test, build, export screenshots and package the app. It uses the system `dig` tool for DNS and HTTPS for locations.
 
 ## Updates and rollback
 

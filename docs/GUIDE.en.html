@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DomainDns User Guide</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:980px;margin:40px auto;padding:0 24px;color:#172a35;line-height:1.8}h1,h2{line-height:1.35}h2{margin-top:36px;border-top:1px solid #ddd;padding-top:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:left}img{max-width:100%;height:auto}pre,code{background:#f1f5f5;border-radius:4px}pre{padding:16px;overflow:auto}a{color:#126044}@media(max-width:600px){body{margin:20px auto;padding:0 16px}}</style></head><body><h1 id="domaindns-user-guide">DomainDns user guide</h1>
+<p><a href="GUIDE.zh-CN.html">简体中文</a></p>
+<h2 id="choose-the-correct-download">1. Choose the correct download</h2>
+<p>Open <strong>Releases → Assets</strong>. The automatically generated “Source code” archives are for developers.</p>
+<table>
+<thead>
+<tr>
+<th>Computer</th>
+<th>Download</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 10 / 11, 64-bit</td>
+<td><code>DomainDns.exe</code>, or the <code>windows-x64.zip</code> package</td>
+</tr>
+<tr>
+<td>Apple Silicon Mac, M-series chip</td>
+<td>The <code>macos-arm64.zip</code> package</td>
+</tr>
+<tr>
+<td>Intel Mac</td>
+<td>The <code>macos-x64.zip</code> package</td>
+</tr>
+</tbody>
+</table>
+<p>Mac users can check <strong>Apple menu → About This Mac</strong>. Extract the ZIP, drag <code>DomainDns.app</code> to Applications, then open it. macOS 13 or newer is required. Mac packages are not Developer ID signed or Apple notarized. If macOS blocks an app, verify its source/checksum and follow <a href="https://support.apple.com/102445">Apple's security guidance</a>.</p>
+<h2 id="paste-urls-or-domains">2. Paste URLs or domains</h2>
+<p>The input starts empty, with no bundled examples or history.</p>
+<p><img src="images/windows-start.png" alt="Windows application" /></p>
+<p>Paste your list in the large input box. Use one domain per line, or separate entries with spaces, commas or semicolons. Both plain domains and URLs with schemes, paths, credentials, ports or query strings are accepted.</p>
+<p><strong>粘贴</strong> replaces the input with clipboard text. <strong>清空</strong> clears it. <strong>仅提取域名</strong> extracts and deduplicates domains without sending DNS queries.</p>
+<h2 id="run-a-query">3. Run a query</h2>
+<p>For a first query, keep record type <strong>A</strong> and default DNS, then click <strong>开始解析</strong>. A looks up IPv4 addresses; choose AAAA for IPv6. CNAME, MX, NS, TXT and SOA are also supported.</p>
+<p>On Windows choose <strong>系统默认</strong>; on Mac leave the DNS field blank for system DNS. Enter an IPv4 address to select a specific resolver. A batch can contain up to 5,000 unique domains.</p>
+<p>Use <strong>Ctrl+Enter</strong> on Windows or <strong>Command+Enter</strong> on Mac. <strong>停止</strong> cancels queued tasks; requests already sent finish or time out.</p>
+<p>The native Mac interface uses the same workflow:</p>
+<p><img src="images/macos-main.png" alt="Native macOS application" /></p>
+<h2 id="read-the-results">4. Read the results</h2>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成功</td>
+<td>The selected DNS record type was returned; website availability is a separate question</td>
+</tr>
+<tr>
+<td>域名不存在 / NXDOMAIN</td>
+<td>The resolver reports that the domain does not exist</td>
+</tr>
+<tr>
+<td>无此类型记录</td>
+<td>No record of the selected type was returned</td>
+</tr>
+<tr>
+<td>查询超时 / 失败</td>
+<td>Check your network or try another resolver</td>
+</tr>
+<tr>
+<td>解析结果</td>
+<td>DNS answers, including multiple IP addresses when present</td>
+</tr>
+<tr>
+<td>IP 地理位置</td>
+<td>The location and ISP corresponding to each IP</td>
+</tr>
+<tr>
+<td>TTL / 秒</td>
+<td>DNS time-to-live in seconds</td>
+</tr>
+<tr>
+<td>耗时 / ms</td>
+<td>DNS duration; overall elapsed time also includes location requests</td>
+</tr>
+</tbody>
+</table>
+<p>Select a row to see complete details below the table. On Windows, resize columns or use the horizontal scrollbar to see long values.</p>
+<h2 id="understand-ip-locations">5. Understand IP locations</h2>
+<p><strong>查询 IP 地理位置</strong> is enabled by default. Resolved public IPs are sent to ipwho.is over HTTPS; the original pasted URLs are not sent. Location failures do not invalidate successful DNS answers. Turn the option off for DNS-only queries.</p>
+<p>CDN, Cloudflare and Anycast addresses may show an edge network or registration location rather than an origin server. Successful locations are cached for 24 hours within the current application session. The service has free usage limits; a quota message means you should retry later.</p>
+<h2 id="save-your-results">6. Save your results</h2>
+<ul>
+<li><strong>复制全部结果</strong> copies all current rows for pasting into Excel or a text editor.</li>
+<li><strong>导出 CSV</strong> opens a save dialog. The UTF-8 BOM CSV contains DNS records and locations.</li>
+</ul>
+<p>Wait for completion before exporting if you need the full batch. Export anything you want to keep before closing; input and query history are not saved automatically.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p>No domains extracted: check for IP literals, localhost, file paths or invalid domain characters.</p>
+<p>Different results on Mac and Windows: different resolvers, caches, network locations and CDN routing can produce different answers.</p>
+<p>Location service unavailable: check the DNS result first, then your Internet connection or the service quota. You can continue with DNS-only queries.</p>
+<p>Updating: close the old app before replacing its EXE or <code>.app</code>. Existing exported CSV files can be retained.</p>
+</body></html>

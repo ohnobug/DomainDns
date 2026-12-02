@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DomainDns User Guide</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:980px;margin:40px auto;padding:0 24px;color:#172a35;line-height:1.8}h1,h2{line-height:1.35}h2{margin-top:36px;border-top:1px solid #ddd;padding-top:24px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:left}img{max-width:100%;height:auto}pre,code{background:#f1f5f5;border-radius:4px}pre{padding:16px;overflow:auto}a{color:#126044}@media(max-width:600px){body{margin:20px auto;padding:0 16px}}</style></head><body><h1 id="domaindns">DomainDns 操作指南</h1>
+<p><a href="GUIDE.en.html">English</a></p>
+<h2 id="section">1. 下载哪个文件</h2>
+<p>打开仓库的 <strong>Releases</strong>，展开 <strong>Assets</strong>。不要把 GitHub 自动提供的 “Source code” 当作安装包。</p>
+<table>
+<thead>
+<tr>
+<th>电脑</th>
+<th>下载与运行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows 10 / 11，64 位</td>
+<td>下载 <code>DomainDns.exe</code> 直接双击；或解压名称带 <code>windows-x64.zip</code> 的包</td>
+</tr>
+<tr>
+<td>Mac，Apple M 系列芯片</td>
+<td>下载名称带 <code>macos-arm64.zip</code> 的包</td>
+</tr>
+<tr>
+<td>Mac，Intel 处理器</td>
+<td>下载名称带 <code>macos-x64.zip</code> 的包</td>
+</tr>
+</tbody>
+</table>
+<p>Mac 用户可在苹果菜单 →“关于本机”查看芯片类型。Mac 包解压后，将 <code>DomainDns.app</code> 拖到“应用程序”，再双击打开。需要 macOS 13 或更新版本。Mac 包尚未使用 Apple Developer ID 签名或进行 Apple 公证；若系统阻止打开，请核对下载来源和校验值，再按照 <a href="https://support.apple.com/102445">Apple 的安全说明</a> 处理。</p>
+<h2 id="section-1">2. 粘贴需要查询的网址</h2>
+<p>Windows 打开后如下图。程序不会自动填入示例或历史数据。</p>
+<p><img src="images/windows-start.png" alt="Windows 主界面" /></p>
+<p>点击上方大输入框，粘贴自己的网址或域名。可以每行一个，也可以使用空格、逗号或分号分隔；带不带 <code>http://</code> 或 <code>https://</code> 都可以。网址后有路径、端口、查询参数也能识别。</p>
+<p>“粘贴”按钮会用剪贴板内容替换输入；“清空”清空当前列表。“仅提取域名”只把网址整理成去重后的域名，不发出 DNS 请求。</p>
+<h2 id="section-2">3. 开始查询</h2>
+<p>第一次使用，保留 <strong>A</strong> 和默认 DNS 即可，然后点击“开始解析”。A 用于查询 IPv4；需要 IPv6 时改选 AAAA。高级记录包括 CNAME、MX、NS、TXT 和 SOA。</p>
+<p>Windows 的 DNS 服务器选择“系统默认”；Mac 留空即使用系统 DNS。需要指定服务器时填写 IPv4 地址。最多一次处理 5000 个去重域名。</p>
+<p>Windows 快捷键为 <strong>Ctrl+Enter</strong>，Mac 为 <strong>Command+Enter</strong>。查询时窗口仍可滚动查看结果。“停止”取消还没开始的任务，已经发出的请求要等返回或超时。</p>
+<p>Mac 的原生界面如下，操作方式相同：</p>
+<p><img src="images/macos-main.png" alt="macOS 主界面" /></p>
+<h2 id="section-3">4. 怎么看结果</h2>
+<table>
+<thead>
+<tr>
+<th>列 / 状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成功</td>
+<td>DNS 返回了所选类型的记录；不代表网站一定能访问</td>
+</tr>
+<tr>
+<td>域名不存在 / NXDOMAIN</td>
+<td>DNS 报告该域名不存在</td>
+</tr>
+<tr>
+<td>无此类型记录</td>
+<td>域名可能存在，但没有当前选择的记录类型</td>
+</tr>
+<tr>
+<td>查询超时 / 失败</td>
+<td>检查网络，或更换 DNS 后重试</td>
+</tr>
+<tr>
+<td>解析结果</td>
+<td>同一域名可能有多个 IP，都会列出</td>
+</tr>
+<tr>
+<td>IP 地理位置</td>
+<td>每个 IP 对应的国家、地区、城市和运营商</td>
+</tr>
+<tr>
+<td>TTL / 秒</td>
+<td>DNS 答案的缓存存活时间</td>
+</tr>
+<tr>
+<td>耗时 / ms</td>
+<td>DNS 查询耗时；底部总耗时还包括位置查询</td>
+</tr>
+</tbody>
+</table>
+<p>点击一行，可在下方查看没有被表格宽度截断的完整记录。Windows 可以拖动列分隔线调整宽度，也可拖动底部横向滚动条。</p>
+<h2 id="ip">5. IP 位置为什么有时不准确</h2>
+<p>“查询 IP 地理位置”默认开启，通过 HTTPS 把解析出的公网 IP 提交到 ipwho.is。不会提交输入框里的原始网址。位置查询失败不影响 DNS 结果，关闭该选项即可只查 DNS。</p>
+<p>CDN、Cloudflare 和 Anycast 地址可能显示边缘网络或登记地，不一定是网站源服务器位置。相同 IP 的成功位置在程序本次运行期间缓存 24 小时。免费服务额度耗尽时会显示提示，请稍后再试。</p>
+<h2 id="section-4">6. 保存结果</h2>
+<ul>
+<li><strong>复制全部结果</strong>：复制当前全部行，可直接粘贴到 Excel 或文本编辑器。</li>
+<li><strong>导出 CSV</strong>：选择文件名和保存位置，确认保存。CSV 包含 DNS 记录和 IP 位置，使用 UTF-8 BOM 编码。</li>
+</ul>
+<p>为了获得完整结果，建议等待底部显示“完成”后再导出。关闭窗口前先导出需要保留的内容；程序不自动保存输入或查询历史。</p>
+<h2 id="section-5">常见问题</h2>
+<p><strong>没有提取到域名？</strong> 检查是否粘贴成 IP、localhost、文件路径，或者域名中带有不合法字符。</p>
+<p><strong>Mac 和 Windows 得到的 IP 不同？</strong> 两台电脑使用的 DNS、缓存和网络位置可能不同，CDN 也可能返回不同答案。</p>
+<p><strong>地理位置为空或提示服务失败？</strong> 先看 DNS 是否成功，再检查网络或暂时取消位置查询。位置服务有独立的网络连接和用量限制。</p>
+<p><strong>更新会影响导出的文件吗？</strong> 不会。关闭旧程序后替换 EXE 或 <code>.app</code>，已保存的 CSV 可以继续保留。</p>
+</body></html>

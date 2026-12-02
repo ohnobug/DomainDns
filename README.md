@@ -2,11 +2,17 @@
 
 [English](README.en.md) | **简体中文**
 
-Windows x64 便携工具：粘贴多行网址或域名，自动提取和去重，批量查询 DNS，并显示解析 IP 的地理位置。使用 Lazarus / Free Pascal 编写，当前界面为中文。
+Windows / macOS 便携工具：粘贴多行网址或域名，自动提取和去重，批量查询 DNS，并显示解析 IP 的地理位置。Windows 使用 Lazarus / Free Pascal，Mac 使用原生 SwiftUI；当前界面为中文。
+
+第一次使用请看 **[图文操作指南](docs/GUIDE.zh-CN.md)**，包含下载选择、界面截图、查询步骤、结果解释和常见问题。
 
 ## 下载与运行
 
-从 [Releases](https://github.com/ohnobug/DomainDns/releases/latest) 下载 `DomainDns.exe` 直接运行，或解压 `DomainDns-v1.0.0-windows-x64.zip`。无需安装 Lazarus 或额外 DLL。发布页附 EXE、ZIP 的 `SHA256SUMS.txt` 校验文件。
+从 [Releases](https://github.com/ohnobug/DomainDns/releases/latest) 下载：Windows 选择 `DomainDns.exe` 或 `DomainDns-v1.1.0-windows-x64.zip`；Apple M 系列 Mac 选择 `macos-arm64.zip`，Intel Mac 选择 `macos-x64.zip`。Mac 需要 macOS 13 或更新版本，解压后把 `.app` 拖入“应用程序”。无需安装开发工具。发布页附 SHA-256 校验文件。
+
+![Windows 界面](docs/images/windows-start.png)
+
+![macOS 界面](docs/images/macos-main.png)
 
 程序启动时输入为空，不内置示例域名、演示入口或历史查询结果。
 
@@ -43,12 +49,12 @@ Windows x64 便携工具：粘贴多行网址或域名，自动提取和去重�
 .\tests\core_tests.exe --live
 .\tests\core_tests.exe --geo-live
 # 构建发布包、文档和校验文件
-.\package-release.ps1 -Version '1.0.0' -LazarusDir 'D:\lazarus'
+.\package-release.ps1 -Version '1.1.0' -LazarusDir 'D:\lazarus'
 ```
 
 也可在 Lazarus 中打开 `DomainDns.lpi`。界面由代码创建，不需要 `.lfm`。`main_form.pas` 负责窗口，`dns_core.pas` 负责提取和 DNS，`ip_geo.pas` 负责 HTTPS 位置查询与缓存，`tests/core_tests.pas` 包含回归和可选网络检查。
 
-查询输出、个人数据、本地备份、编译产物和发布包不提交到源码仓库。
+Mac 源码位于 `macos/`；在 Mac 的终端运行 `bash macos/build.sh 1.1.0` 可执行原生测试、生成 `.app`、截图和 ZIP。Mac 使用系统 `dig` 查询 DNS，位置查询使用 HTTPS。查询输出、个人数据、本地备份、编译产物和发布包不提交到源码仓库。
 
 ## 更新与恢复
 

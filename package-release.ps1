@@ -1,4 +1,4 @@
-param([string]$Version = '1.0.0', [string]$LazarusDir = 'D:\lazarus')
+param([string]$Version = '1.1.0', [string]$LazarusDir = 'D:\lazarus')
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+([-.][0-9A-Za-z.-]+)?$') { throw 'Invalid release version.' }
 Push-Location $PSScriptRoot
@@ -13,6 +13,7 @@ try {
     foreach ($docName in @('README.md', 'README.en.md', 'RELEASE_NOTES.md')) {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $docName) -Destination $stageDir
     }
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'docs') -Destination $stageDir -Recurse
     $exeHash = (Get-FileHash -LiteralPath (Join-Path $stageDir $binaryName) -Algorithm SHA256).Hash.ToLowerInvariant()
     Set-Content -LiteralPath (Join-Path $stageDir 'SHA256SUMS.txt') -Value ($exeHash + '  ' + $binaryName) -Encoding ascii
     $zipName = $projectName + '-v' + $Version + '-windows-x64.zip'
