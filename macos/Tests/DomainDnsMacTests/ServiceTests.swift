@@ -1,6 +1,11 @@
 import XCTest
 @testable import DomainDnsMac
 final class ServiceTests: XCTestCase {
+    func testSystemDNSLookup() async {
+        let result = await DNSService.query(domain: "example.com", type: "A", server: "")
+        XCTAssertTrue(result.success, result.details)
+        XCTAssertFalse(result.addresses.isEmpty)
+    }
     func testDomainExtraction() {
         let result = DomainParser.extract("HTTPS://Example.com/a\n\nEXAMPLE.COM,sub.example.org:443/path localhost bad_host.com")
         XCTAssertEqual(result.domains, ["example.com", "sub.example.org"])

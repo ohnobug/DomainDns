@@ -132,7 +132,7 @@ struct MainView: View {
             }.frame(minHeight: 130)
             ScrollView([.horizontal, .vertical]) { Text(model.selectedDetails).font(.system(.caption, design: .monospaced)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }.frame(height: 90).padding(8).background(Color.secondary.opacity(0.08)).clipShape(RoundedRectangle(cornerRadius: 6))
             Text(model.message).font(.callout).foregroundStyle(.secondary)
-        }.padding(20).frame(minWidth: 1050, minHeight: 700)
+        }.padding(20).frame(minWidth: 1050, minHeight: 700).background(Color(NSColor.windowBackgroundColor))
     }
 }
 @MainActor func exportScreenshot(_ path: String) throws {
