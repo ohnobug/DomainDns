@@ -8,8 +8,11 @@ struct QueryRow: Identifiable {
     var complete = false
 }
 @MainActor final class DNSModel: ObservableObject {
-    @Published var input = "", recordType = "A", server = ""
-    @Published var lookupLocations = true, busy = false
+    @Published var input = ""
+    @Published var recordType = "A"
+    @Published var server = ""
+    @Published var lookupLocations = true
+    @Published var busy = false
     @Published var rows: [QueryRow] = []
     @Published var message = "粘贴网址或域名后点击“开始解析”。"
     @Published var selection: UUID?
@@ -35,7 +38,7 @@ struct QueryRow: Identifiable {
         work = Task {
             await withTaskGroup(of: (Int, DNSResult, String).self) { group in
                 var next = 0
-                func enqueue(_ index: Int) {
+                @MainActor func enqueue(_ index: Int) {
                     let domain = domains.domains[index]
                     rows[index].status = "正在查询"
                     group.addTask {
