@@ -1,4 +1,4 @@
-# DomainDns v1.1.0
+# DomainDns v1.1.1
 
 ## 简体中文
 
@@ -19,3 +19,7 @@ Choose Windows x64 EXE/ZIP, Apple Silicon macos-arm64 ZIP, or Intel macos-x64 ZI
 Mac builds are not Developer ID signed or Apple notarized. IP locations are approximate and CDN addresses do not necessarily identify origin servers. Native builds, regression checks and system DNS queries have been checked on Mac CI; not every real network environment has been tested.
 
 This is the first public download release. Application rollback can replace the EXE/app with a verified Release while retaining exported files.
+
+## License / 协议
+
+MIT License · Copyright (c) 2026 ohnobug. 下载包附 LICENSE，应用二进制沿用已验证构建，本次补充许可与文档。

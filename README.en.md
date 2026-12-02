@@ -8,7 +8,7 @@ Start with the **[illustrated user guide](docs/GUIDE.en.md)** for downloads, scr
 
 ## Download
 
-Get the Windows EXE or `DomainDns-v1.1.0-windows-x64.zip` from [Releases](https://github.com/ohnobug/DomainDns/releases/latest). On Mac, choose `macos-arm64.zip` for Apple Silicon or `macos-x64.zip` for Intel, extract it and copy the `.app` to Applications. Mac requires macOS 13 or newer. No development tools are required. Release assets include SHA-256 checksums.
+Get the Windows EXE or `DomainDns-v1.1.1-windows-x64.zip` from [Releases](https://github.com/ohnobug/DomainDns/releases/latest). On Mac, choose `macos-arm64.zip` for Apple Silicon or `macos-x64.zip` for Intel, extract it and copy the `.app` to Applications. Mac requires macOS 13 or newer. No development tools are required. Release assets include SHA-256 checksums.
 
 ![Windows](docs/images/windows-start.png)
 
@@ -48,13 +48,17 @@ Development environment: Windows, Lazarus 4.8, Free Pascal 3.2.2, x86_64-win64.
 # Optional network checks
 .\tests\core_tests.exe --live
 .\tests\core_tests.exe --geo-live
-.\package-release.ps1 -Version '1.1.0' -LazarusDir 'D:\lazarus'
+.\package-release.ps1 -Version '1.1.1' -LazarusDir 'D:\lazarus'
 ```
 
 Open `DomainDns.lpi` for IDE development. Controls are created in Pascal without `.lfm` files. Core modules are `main_form.pas` (UI), `dns_core.pas` (extraction and DNS), `ip_geo.pas` (HTTPS geolocation and cache), and `tests/core_tests.pas` (regression and optional network checks). Generated files, local query records, backups and release packages are excluded from source control.
 
-Mac source is in `macos/`. Run `bash macos/build.sh 1.1.0` on a Mac to test, build, export screenshots and package the app. It uses the system `dig` tool for DNS and HTTPS for locations.
+Mac source is in `macos/`. Run `bash macos/build.sh 1.1.1` on a Mac to test, build, export screenshots and package the app. It uses the system `dig` tool for DNS and HTTPS for locations.
 
 ## Updates and rollback
 
 See [release notes](RELEASE_NOTES.md). Close the application before replacing its EXE with a verified Release version. Existing exported query files can be retained.
+
+## License
+
+This project is available under the [MIT License](LICENSE).

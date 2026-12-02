@@ -1,4 +1,4 @@
-param([string]$Version = '1.1.0', [string]$LazarusDir = 'D:\lazarus')
+param([string]$Version = '1.1.1', [string]$LazarusDir = 'D:\lazarus')
 $ErrorActionPreference = 'Stop'
 if ($Version -notmatch '^\d+\.\d+\.\d+([-.][0-9A-Za-z.-]+)?$') { throw 'Invalid release version.' }
 Push-Location $PSScriptRoot
@@ -10,7 +10,7 @@ try {
     New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
     $binaryName = $projectName + '.exe'
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'dist\build\DomainDns.exe') -Destination (Join-Path $stageDir $binaryName)
-    foreach ($docName in @('README.md', 'README.en.md', 'RELEASE_NOTES.md')) {
+    foreach ($docName in @('README.md', 'README.en.md', 'RELEASE_NOTES.md', 'LICENSE')) {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot $docName) -Destination $stageDir
     }
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'docs') -Destination $stageDir -Recurse
